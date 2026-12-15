@@ -18,6 +18,7 @@ GO_ENV ?= PS_LOG_LEVEL=debug PS_DEV_MODE=1 CGO_ENABLED=0
 GO_RUN := env $(GO_ENV) $(GO) run
 
 OS := $(shell uname)
+# Update PROTOC_SHA256_linux and PROTOC_SHA256_osx with any change to PROTOC_VERSION.
 PROTOC_VERSION=3.20.1
 PROTOC_ARCH=x86_64
 ifeq ($(OS),Linux)
