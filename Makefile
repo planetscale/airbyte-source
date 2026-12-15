@@ -26,6 +26,10 @@ endif
 ifeq ($(OS),Darwin)
 	PROTOC_PLATFORM := osx
 endif
+PROTOC_SHA256_linux := 3a0e900f9556fbcac4c3a913a00d07680f0fdf6b990a341462d822247b265562
+PROTOC_SHA256_osx := b4f36b18202d54d343a66eebc9f8ae60809a2a96cc2d1b378137550bbe4cf33c
+PROTOC_SHA256 = $(PROTOC_SHA256_$(PROTOC_PLATFORM))
+SHA256SUM := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo "shasum -a 256")
 PSDBCONNECT_PROTO_OUT := proto/psdbconnect
 
 .PHONY: all
@@ -96,6 +100,7 @@ $(BIN)/protoc: | $(BIN)
 	rm -rf tmp-protoc
 	mkdir -p tmp-protoc
 	wget -O tmp-protoc/protoc.zip https://github.com/protocolbuffers/protobuf/releases/download/v$(PROTOC_VERSION)/protoc-$(PROTOC_VERSION)-$(PROTOC_PLATFORM)-$(PROTOC_ARCH).zip
+	echo "$(PROTOC_SHA256)  tmp-protoc/protoc.zip" | $(SHA256SUM) -c -
 	unzip -d tmp-protoc tmp-protoc/protoc.zip
 	mv tmp-protoc/bin/protoc $(BIN)/
 	rm -rf thirdparty/google/
