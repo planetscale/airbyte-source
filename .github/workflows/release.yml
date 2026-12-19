@@ -25,7 +25,7 @@ jobs:
       - name: Determine next version
         id: version
         run: |
-          go install github.com/caarlos0/svu/v2@latest
+          go install github.com/caarlos0/svu/v2@v2.2.0
           echo "tag=$(svu minor)" >> "$GITHUB_OUTPUT"
 
       - name: Create and push tag
@@ -45,7 +45,7 @@ jobs:
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@e435ccd777264be153ace6237001ef4d979d3a7a # v6
         with:
-          version: "~> v2"
+          version: v2.20.4
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
